@@ -1,0 +1,61 @@
+.dispatch-workspace { margin-top: 18px; }
+.dispatch-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.dispatch-metric { display: grid; gap: 7px; min-width: 0; padding: 15px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-surface-muted); }
+.dispatch-metric-label { color: var(--color-text-muted); font-size: 10px; font-weight: 600; }
+.dispatch-metric-value { color: var(--color-text); font-size: 25px; font-weight: 700; letter-spacing: -0.03em; }
+.dispatch-metric-unassigned .dispatch-metric-value { color: var(--color-amber); }
+.dispatch-metric-conflicts .dispatch-metric-value { color: var(--color-rose); }
+.dispatch-board-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.7fr); gap: 20px; align-items: start; }
+.dispatch-board-section { min-width: 0; }
+.dispatch-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dispatch-section-heading h3 { margin: 4px 0 0; color: var(--color-text); font-size: 14px; }
+.dispatch-section-note { color: var(--color-text-soft); font-size: 9px; text-align: right; }
+.dispatch-job-list, .dispatch-workload-list { display: grid; gap: 9px; }
+.dispatch-job-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 0.65fr); align-items: center; gap: 14px; padding: 13px; border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-surface); }
+.dispatch-job-details { min-width: 0; }
+.dispatch-job-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dispatch-job-id { color: var(--color-text-soft); font-family: var(--font-mono); font-size: 9px; }
+.dispatch-priority { padding: 3px 6px; border-radius: 5px; background: var(--color-surface-muted); color: var(--color-text-muted); font-size: 8px; font-weight: 700; text-transform: uppercase; }
+.dispatch-priority.priority-urgent, .dispatch-priority.priority-high { background: color-mix(in oklab, var(--color-rose) 12%, var(--color-surface)); color: var(--color-rose); }
+.dispatch-job-details h3 { margin: 7px 0 4px; color: var(--color-text); font-size: 11px; line-height: 1.4; }
+.dispatch-job-details p { margin: 0; color: var(--color-text-muted); font-size: 9px; line-height: 1.5; }
+.dispatch-assignment { display: grid; min-width: 0; gap: 6px; }
+.dispatch-assignment > span { color: var(--color-text-muted); font-size: 9px; font-weight: 600; }
+.dispatch-assignment-select { width: 100%; min-height: 37px; padding: 7px 9px; border: 1px solid var(--color-border); border-radius: var(--radius-small); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 10px; }
+.dispatch-assignment-select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.dispatch-technician-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 13px; border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-surface); }
+.dispatch-technician-identity { display: flex; min-width: 0; align-items: center; gap: 9px; }
+.dispatch-technician-avatar { display: grid; width: 33px; height: 33px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: var(--color-accent-soft); color: var(--color-accent); font-size: 9px; font-weight: 700; }
+.dispatch-technician-name { display: grid; min-width: 0; gap: 3px; }
+.dispatch-technician-name strong { overflow: hidden; color: var(--color-text); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.dispatch-technician-name small, .dispatch-technician-workload small { color: var(--color-text-muted); font-size: 8px; }
+.dispatch-technician-workload { display: grid; align-content: center; justify-items: end; gap: 3px; }
+.dispatch-technician-workload strong { color: var(--color-text); font-size: 10px; }
+.dispatch-technician-card.is-over-capacity .dispatch-technician-workload strong,
+.dispatch-technician-card.is-over-capacity .dispatch-progress-caption span:last-child { color: var(--color-rose); }
+.dispatch-technician-card.is-over-capacity .dispatch-progress-fill { background: var(--color-rose); }
+.dispatch-progress-track { grid-column: 1 / -1; height: 5px; overflow: hidden; border-radius: 10px; background: var(--color-surface-muted); }
+.dispatch-progress-fill { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left center; border-radius: inherit; background: var(--color-accent); transition: transform var(--motion-standard); }
+.dispatch-progress-caption { display: flex; grid-column: 1 / -1; justify-content: space-between; color: var(--color-text-soft); font-size: 8px; }
+.dispatch-empty, .dispatch-empty-copy { padding: 16px; border: 1px dashed var(--color-border); border-radius: var(--radius-medium); color: var(--color-text-muted); font-size: 10px; line-height: 1.6; }
+.dispatch-empty[hidden] { display: none; }
+@media (max-width: 1050px) {
+  .dispatch-board-grid { grid-template-columns: 1fr; }
+  .dispatch-workload-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .dispatch-metrics { gap: 8px; }
+  .dispatch-metric { padding: 12px 10px; }
+  .dispatch-metric-label { font-size: 8px; line-height: 1.4; }
+  .dispatch-metric-value { font-size: 21px; }
+  .dispatch-job-card { grid-template-columns: 1fr; gap: 12px; }
+  .dispatch-assignment-select { min-height: 42px; font-size: 11px; }
+  .dispatch-workload-list { grid-template-columns: 1fr; }
+  .dispatch-section-heading { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dispatch-progress-fill { transition: none; }
+}
+@media (max-width: 700px) {
+  .dispatch-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

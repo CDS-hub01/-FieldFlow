@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FieldFlow helps service teams coordinate jobs, technicians, customers and schedules.">
+  <meta name="theme-color" content="#f4f7f4">
+  <title>FieldFlow | Operations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dispatch.css">
+  <link rel="stylesheet" href="css/service.css">
+  <link rel="stylesheet" href="css/inventory.css">
+  <link rel="stylesheet" href="css/procurement.css">
+  <link rel="stylesheet" href="css/crm.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">F</span>
+        <span class="brand-copy">
+          <strong>fieldflow</strong>
+          <small>Service operations</small>
+        </span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="primary-nav">
+        <a class="nav-link is-active" href="#overview">
+          <span class="nav-icon">◫</span>
+          <span>Overview</span>
+        </a>
+        <a class="nav-link" href="#jobs">
+          <span class="nav-icon">▤</span>
+          <span>Jobs</span>
+          <span class="nav-count">8</span>
+        </a>
+        <a class="nav-link" href="#schedule-workspace">
+          <span class="nav-icon">▦</span>
+          <span>Schedule</span>
+        </a>
+        <a class="nav-link" href="#dispatch-board">
+          <span class="nav-icon">⇄</span>
+          <span>Dispatch board</span>
+        </a>
+        <a class="nav-link" href="#service-records">
+          <span class="nav-icon">✓</span>
+          <span>Service records</span>
+        </a>
+        <a class="nav-link" href="#technicians">
+          <span class="nav-icon">◎</span>
+          <span>Technicians</span>
+        </a>
+        <a class="nav-link" href="#customers">
+          <span class="nav-icon">♧</span>
+          <span>Customers</span>
+        </a>
+        <a class="nav-link" href="#customer-crm">
+          <span class="nav-icon">◉</span>
+          <span>CRM workspace</span>
+        </a>
+        <a class="nav-link" href="#follow-ups">
+          <span class="nav-icon">◷</span>
+          <span>Follow-ups</span>
+        </a>
+        <a class="nav-link" href="#invoices">
+          <span class="nav-icon">▧</span>
+          <span>Invoices</span>
+        </a>
+        <a class="nav-link" href="#inventory">
+          <span class="nav-icon">▣</span>
+          <span>Inventory</span>
+        </a>
+        <a class="nav-link" href="#procurement">
+          <span class="nav-icon">⇧</span>
+          <span>Procurement</span>
+        </a>
+        <a class="nav-link" href="#operational-automation">
+          <span class="nav-icon">◇</span>
+          <span>Automation</span>
+        </a>
+        <a class="nav-link" href="#activity-history">
+          <span class="nav-icon">◷</span>
+          <span>Activity history</span>
+        </a>
+        <a class="nav-link" href="#reports">
+          <span class="nav-icon">▥</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a class="nav-link" href="#settings">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <i class="fa-solid fa-moon theme-toggle-icon" id="theme-toggle-icon"></i>
+          <span id="theme-toggle-label">Switch to dark mode</span>
+        </button>
+        <div class="workspace-card">
+          <span class="workspace-avatar">FS</span>
+          <span class="workspace-copy">
+            <strong>FieldFlow Services</strong>
+            <small>Demo workspace</small>
+          </span>
+          <span class="workspace-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="topbar-leading">
+          <button class="menu-toggle" type="button" title="Open navigation">
+            <span class="menu-toggle-line"></span>
+            <span class="menu-toggle-line"></span>
+            <span class="menu-toggle-line"></span>
+          </button>
+          <div class="breadcrumb">
+          <span>Workspace</span>
+          <span class="breadcrumb-separator">/</span>
+            <strong>Overview</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="notification-wrap">
+            <button class="notification-toggle" id="notification-toggle" type="button" title="Notifications">
+              <span class="notification-bell">🔔</span><span class="notification-count" id="notification-count" hidden>0</span>
+            </button>
+            <section class="notification-panel" id="notification-panel" hidden>
+              <div class="notification-panel-heading"><div><p class="eyebrow">UPDATES</p><h2>Notifications</h2></div><button class="text-button" id="mark-all-notifications-read" type="button">Mark all read</button></div>
+              <div class="notification-list" id="notification-list"></div>
+            </section>
+          </div>
+          <label class="global-search" for="global-search-input">
+            <span>⌕</span><input id="global-search-input" type="search" maxlength="80" placeholder="Search all records">
+          </label>
+          <span class="date-chip"><span class="date-dot"></span> <span data-dashboard="topbar-date">Today</span></span>
+          <div class="profile-chip">
+            <span class="profile-avatar">AO</span>
+            <span class="profile-copy">
+              <strong>Alex Okafor</strong>
+              <small>Administrator</small>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" data-dashboard="weekday-label">OPERATIONS</p>
+            <h1 id="page-title">Good morning, Alex <span>✳</span></h1>
+            <p class="welcome-description">Here is what is happening across your service team today.</p>
+          </div>
+          <div class="welcome-actions">
+            <span class="live-indicator"><span></span> Demo data</span>
+          </div>
+        </section>
+
+        <section class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-topline">
+              <span class="metric-label">Total jobs</span>
+              <span class="metric-icon metric-icon-green">▤</span>
+            </div>
+            <div class="metric-value" data-metric="total">0</div>
+            <div class="metric-foot"><span class="neutral-change">Current demo records</span></div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-topline">
+              <span class="metric-label">In progress</span>
+              <span class="metric-icon metric-icon-amber">◷</span>
+            </div>
+            <div class="metric-value" data-metric="in-progress">0</div>
+            <div class="metric-foot"><span class="neutral-change" data-dashboard="due-today">0 due today</span></div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-topline">
+              <span class="metric-label">Completed</span>
+              <span class="metric-icon metric-icon-blue">✓</span>
+            </div>
+            <div class="metric-value" data-metric="completed">0</div>
+            <div class="metric-foot"><span class="neutral-change">Recorded as completed</span></div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-topline">
+              <span class="metric-label">Needs assignment</span>
+              <span class="metric-icon metric-icon-rose">!</span>
+            </div>
+            <div class="metric-value" data-metric="unassigned">0</div>
+            <div class="metric-foot"><span class="attention-text" data-dashboard="urgent-count">0 marked urgent</span></div>
+          </article>
+        </section>
+
+        <section class="overview-grid">
+          <article class="panel workload-panel" id="overview-activity">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">PERFORMANCE</p>
+                <h2>Job activity</h2>
+                <p class="panel-description">Scheduled service visits over the next seven days</p>
+              </div>
+              <span class="period-label">Last 7 days <span>⌄</span></span>
+            </div>
+
+            <div class="chart-summary">
+              <strong data-dashboard="chart-total">0 <span>visits</span></strong>
+              <span class="chart-legend"><i></i> Scheduled visits</span>
+            </div>
+
+            <div class="bar-chart" data-dashboard="activity-chart"></div>
+          </article>
+
+          <article class="panel schedule-panel" id="schedule-preview">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">UP NEXT</p>
+                <h2>Today's schedule</h2>
+                <p class="panel-description" data-dashboard="schedule-date">Today</p>
+              </div>
+              <span class="schedule-total" data-dashboard="schedule-total">0 visits</span>
+            </div>
+
+            <div class="schedule-list" data-dashboard="schedule-list"></div>
+          </article>
+        </section>
+
+        <section class="panel jobs-panel" id="jobs">
+          <div class="panel-heading jobs-heading">
+            <div>
+              <p class="eyebrow">WORK QUEUE</p>
+              <h2>Recent jobs</h2>
+              <p class="panel-description">A quick look at the latest service requests</p>
+            </div>
+            <div class="jobs-heading-actions">
+              <span class="table-count">Showing 0 of 0 jobs</span>
+              <button class="button button-primary" id="add-job-button" type="button">Add job</button>
+            </div>
+          </div>
+
+          <div class="job-toolbar">
+            <label class="search-field" for="job-search">
+              <span class="search-icon">⌕</span>
+              <input id="job-search" type="search" maxlength="80" placeholder="Search jobs, customers or IDs">
+            </label>
+            <label class="filter-field" for="job-status-filter">
+              <span>Status</span>
+              <select id="job-status-filter">
+                <option value="all">All statuses</option>
+                <option value="new">Pending</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="in-progress">In progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label class="filter-field" for="job-priority-filter">
+              <span>Priority</span>
+              <select id="job-priority-filter">
+                <option value="all">All priorities</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="normal">Normal</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label class="filter-field" for="job-category-filter">
+              <span>Category</span>
+              <select id="job-category-filter"><option value="all">All categories</option></select>
+            </label>
+            <label class="filter-field" for="job-date-from"><span>Created from</span><input id="job-date-from" type="date"></label>
+            <label class="filter-field" for="job-date-to"><span>Created to</span><input id="job-date-to" type="date"></label>
+            <label class="filter-field" for="job-sort">
+              <span>Sort by</span>
+              <select id="job-sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="priority">Highest priority</option>
+                <option value="title">Job title A to Z</option>
+                <option value="schedule">Schedule date</option>
+              </select>
+            </label>
+            <label class="filter-field" for="job-page-size">
+              <span>Rows</span>
+              <select id="job-page-size">
+                <option value="5">5</option><option value="10" selected>10</option><option value="20">20</option>
+              </select>
+            </label>
+            <button class="button button-secondary" id="clear-job-filters" type="button">Clear filters</button>
+            <button class="button button-secondary" id="export-jobs-button" type="button">Export filtered CSV</button>
+          </div>
+          <p class="job-feedback" id="job-feedback" role="status" hidden></p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Job</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Technician</th>
+                  <th scope="col">Schedule</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody data-dashboard="jobs-table"></tbody>
+            </table>
+          </div>
+          <div class="pagination-bar" data-jobs-pagination></div>
+        </section>
+
+        <section class="panel schedule-workspace" id="schedule-workspace">
+          <div class="panel-heading jobs-heading">
+            <div>
+              <p class="eyebrow">DISPATCH PLANNER</p>
+              <h2>Scheduling &amp; dispatch</h2>
+              <p class="panel-description">Review appointments by day and reschedule work when plans change.</p>
+            </div>
+            <label class="schedule-date-filter" for="schedule-date-filter">
+              <span>Schedule date</span>
+              <input id="schedule-date-filter" type="date">
+            </label>
+          </div>
+          <div class="dispatch-summary" data-schedule="summary"></div>
+          <p class="job-feedback" data-schedule="feedback" role="status" hidden></p>
+          <div class="table-wrap">
+            <table class="dispatch-table">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Service job</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Technician</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody data-schedule="appointments"></tbody>
+            </table>
+          </div>
+          <p class="schedule-note">Appointments use a 60-minute planning block by default. Conflict checks apply to the same technician and do not replace real dispatch confirmation.</p>
+        </section>
+
+        <section class="panel dispatch-workspace" id="dispatch-board">
+          <div class="panel-heading jobs-heading">
+            <div>
+              <p class="eyebrow">FIELD TEAM OPERATIONS</p>
+              <h2>Technician dispatch</h2>
+              <p class="panel-description">Assign daily jobs, review team workload and avoid overlapping appointments.</p>
+            </div>
+            <label class="schedule-date-filter" for="dispatch-date-filter">
+              <span>Dispatch date</span>
+              <input id="dispatch-date-filter" type="date">
+            </label>
+          </div>
+          <div class="dispatch-metrics" data-dispatch-summary></div>
+          <p class="job-feedback" id="dispatch-feedback" role="status" hidden></p>
+          <div class="dispatch-board-grid">
+            <section class="dispatch-board-section">
+              <div class="dispatch-section-heading">
+                <div><p class="eyebrow">DAILY ASSIGNMENTS</p><h3 id="dispatch-jobs-heading">Scheduled jobs</h3></div>
+                <span class="dispatch-section-note">Priority first</span>
+              </div>
+              <div class="dispatch-job-list" data-dispatch-jobs></div>
+              <p class="dispatch-empty" data-dispatch-empty hidden>No active appointments for this date. Choose another date or schedule a job first.</p>
+            </section>
+            <section class="dispatch-board-section">
+              <div class="dispatch-section-heading">
+                <div><p class="eyebrow">TEAM CAPACITY</p><h3 id="dispatch-workload-heading">Technician workload</h3></div>
+                <span class="dispatch-section-note">8-hour planning day</span>
+              </div>
+              <div class="dispatch-workload-list" data-dispatch-workload></div>
+            </section>
+          </div>
+          <p class="schedule-note">Workload uses scheduled job durations, defaulting to 60 minutes when no duration is recorded. Utilization is a planning estimate, not live technician availability or location tracking.</p>
+        </section>
+
+        <section class="panel service-workspace" id="service-records">
+          <div class="panel-heading jobs-heading">
+            <div>
+              <p class="eyebrow">FIELD SERVICE DOCUMENTATION</p>
+              <h2>Service completion &amp; reports</h2>
+              <p class="panel-description">Document the work, record materials and actual labour, then complete the job.</p>
+            </div>
+            <label class="schedule-date-filter" for="service-status-filter">
+              <span>Show jobs</span>
+              <select id="service-status-filter">
+                <option value="all">All service jobs</option>
+                <option value="in-progress">In progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </label>
+          </div>
+          <div class="service-summary-grid" data-service-summary></div>
+          <p class="job-feedback" id="service-page-feedback" role="status" hidden></p>
+          <div class="service-layout">
+            <aside class="service-queue-panel">
+              <div class="service-subheading">
+                <div><p class="eyebrow">SERVICE QUEUE</p><h3>Jobs requiring documentation</h3></div>
+                <span class="service-queue-hint">Select a job</span>
+              </div>
+              <div class="service-queue-list" data-service-queue></div>
+            </aside>
+            <div class="service-form-panel">
+              <div class="service-empty-state" data-service-empty>
+                <span class="service-empty-mark">✓</span>
+                <h3>Select a service job</h3>
+                <p>Choose an in-progress or completed job to create a service report or review one already saved.</p>
+              </div>
+              <div class="service-selected-job" data-service-selected-job hidden></div>
+              <form class="service-report-form" id="service-report-form" novalidate hidden>
+                <input id="service-job-id" type="hidden">
+                <div class="service-form-section">
+                  <div class="service-subheading">
+                    <div><p class="eyebrow">WORK SUMMARY</p><h3>What was done?</h3></div>
+                    <span class="service-required-note">Required fields marked *</span>
+                  </div>
+                  <label class="service-field" for="service-work-performed">
+                    <span>Work performed <b>*</b></span>
+                    <textarea id="service-work-performed" maxlength="2000" rows="4" required placeholder="Describe the inspection, repair, installation or maintenance work carried out."></textarea>
+                    <small>Up to 2,000 characters. Keep the notes factual and specific.</small>
+                  </label>
+                  <label class="service-field" for="service-customer-summary">
+                    <span>Customer service summary <b>*</b></span>
+                    <textarea id="service-customer-summary" maxlength="1200" rows="3" required placeholder="Explain the outcome in clear language suitable for the customer."></textarea>
+                    <small>This summary can be shared with the customer outside this demo.</small>
+                  </label>
+                </div>
+                <div class="service-form-section">
+                  <div class="service-subheading">
+                    <div><p class="eyebrow">TIME &amp; MATERIALS</p><h3>Record resources used</h3></div>
+                  </div>
+                  <label class="service-field service-labour-field" for="service-labour-minutes">
+                    <span>Actual labour time in minutes <b>*</b></span>
+                    <input id="service-labour-minutes" type="number" min="1" max="1440" step="1" inputmode="numeric" required placeholder="e.g. 95">
+                    <small>Enter actual time spent, not the original planned duration.</small>
+                  </label>
+                  <div class="service-material-heading">
+                    <div><strong>Materials and parts</strong><small>Select a catalogue item to deduct stock. Use untracked material for items outside inventory.</small><small class="service-material-total">Tracked material cost: <strong id="service-material-cost">₦0</strong></small></div>
+                    <button class="button button-secondary" id="add-service-material" type="button">Add material</button>
+                  </div>
+                  <div class="service-material-list" id="service-material-list"></div>
+                </div>
+                <label class="service-confirmation" for="service-completion-confirmed">
+                  <input id="service-completion-confirmed" type="checkbox" required>
+                  <span><strong>Confirm service completion</strong><small>I confirm that the recorded work is complete and the job can be marked as completed.</small></span>
+                </label>
+                <p class="form-feedback" id="service-form-feedback" role="status" hidden></p>
+                <div class="service-form-actions">
+                  <button class="button button-secondary" id="clear-service-selection" type="button">Close report</button>
+                  <button class="button button-primary" id="save-service-report" type="submit">Save completion report</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <p class="schedule-note">Service reports are stored in this browser as part of each job record. This demo does not send reports to customers, capture signatures, or create legally verified work orders.</p>
+        </section>
+
+        <section class="panel invoices-workspace" id="invoices">
+          <div class="panel-heading jobs-heading">
+            <div>
+              <p class="eyebrow">BILLING &amp; COLLECTIONS</p>
+              <h2>Invoices &amp; payments</h2>
+              <p class="panel-description">Issue service invoices, record payments and keep track of balances.</p>
+            </div>
+            <div class="invoice-heading-actions">
+              <button class="button button-secondary" id="export-invoices-button" type="button">Export invoices</button>
+              <button class="button button-primary" id="create-invoice-button" type="button">Create invoice</button>
+            </div>
+          </div>
+          <div class="invoice-summary" data-invoices="summary"></div>
+          <p class="job-feedback" id="invoice-feedback" role="status" hidden></p>
+          <div class="job-toolbar">
+            <label class="search-field" for="invoice-search">
+              <span class="search-icon">⌕</span>
+              <input id="invoice-search" type="search" maxlength="80" placeholder="Search invoice, job or customer">
+            </label>
+            <label class="filter-field" for="invoice-status-filter">
+              <span>Payment status</span>
+              <select id="invoice-status-filter">
+                <option value="all">All statuses</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="partial">Partially paid</option>
+                <option value="paid">Paid</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="invoice-table">
+              <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Issued</th><th scope="col">Due date</th><th scope="col">Total</th><th scope="col">Balance</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody data-invoices="table"></tbody>
+            </table>
+          </div>
+          <p class="schedule-note">Demo billing only. Payments are simulated records. No money is transferred and no payment provider is connected.</p>
+        </section>
+
+        <section class="panel automation-workspace" id="operational-automation">
+          <div class="panel-heading automation-heading">
+            <div>
+              <p class="eyebrow">OPERATIONAL INTELLIGENCE</p>
+              <h2>Automation control centre</h2>
+              <p class="panel-description">Review operational risks and run checks against your latest workspace records.</p>
+            </div>
+            <button class="button button-primary" id="run-automation-checks" type="button">Run checks</button>
+          </div>
+          <div class="automation-summary" data-automation="summary"></div>
+          <div class="automation-layout">
+            <section class="automation-alert-panel">
+              <div class="automation-subheading">
+                <div><p class="eyebrow">LIVE WORKSPACE SIGNALS</p><h3>Action required</h3></div>
+                <span class="period-label" data-automation="last-run">Not checked yet</span>
+              </div>
+              <div class="automation-alert-list" data-automation="alerts"></div>
+              <p class="schedule-note">Alerts are calculated in this browser when checks run. Dismissing an alert hides it locally until its underlying condition changes.</p>
+            </section>
+            <section class="automation-rules-panel">
+              <div class="automation-subheading">
+                <div><p class="eyebrow">RULE CONFIGURATION</p><h3>Monitoring rules</h3></div>
+              </div>
+              <div class="automation-rule-list" data-automation="rules"></div>
+              <p class="schedule-note">Rules do not send messages or run while the browser is closed. A future backend can provide scheduled processing and external notifications.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel activity-workspace" id="activity-history">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">WORKSPACE RECORD</p>
+              <h2>Activity history</h2>
+              <p class="panel-description">A local timeline of successful changes made in this browser.</p>
+            </div>
+            <span class="period-label">Latest events</span>
+          </div>
+          <div class="activity-list" data-activity-list></div>
+          <p class="schedule-note">Activity history is stored locally in this browser. It is not a tamper-proof audit log and does not sync across devices.</p>
+        </section>
+
+        <section class="panel reports-workspace" id="reports">
+          <div class="panel-heading jobs-heading">
+            <div>
+              <p class="eyebrow">BUSINESS INTELLIGENCE</p>
+              <h2>Reports &amp; analytics</h2>
+              <p class="panel-description">Understand service delivery across a selected reporting period.</p>
+            </div>
+            <div class="report-heading-actions">
+              <button class="button button-secondary" id="print-report-button" type="button">Print report</button>
+              <button class="button button-primary" id="export-report-button" type="button">Export CSV</button>
+            </div>
+          </div>
+          <div class="report-filters">
+            <label class="schedule-date-filter" for="report-start-date"><span>From</span><input id="report-start-date" type="date"></label>
+            <label class="schedule-date-filter" for="report-end-date"><span>To</span><input id="report-end-date" type="date"></label>
+            <button class="button button-secondary" id="reset-report-dates" type="button">Last 30 days</button>
+          </div>
+          <p class="job-feedback" id="report-feedback" role="status" hidden></p>
+          <div class="report-metrics" data-report="metrics"></div>
+          <div class="analytics-insight-grid">
+            <article class="report-card analytics-insight-card">
+              <p class="eyebrow">CURRENT OPERATIONS</p>
+              <h3>Workload signals</h3>
+              <div class="analytics-insight-list" data-report="workload-insights"></div>
+            </article>
+            <article class="report-card analytics-insight-card">
+              <p class="eyebrow">CUSTOMER ACTIVITY</p>
+              <h3>Repeat service demand</h3>
+              <div class="analytics-insight-list" data-report="customer-insights"></div>
+            </article>
+            <article class="report-card analytics-insight-card">
+              <p class="eyebrow">FINANCIAL POSITION</p>
+              <h3>All-time billing snapshot</h3>
+              <div class="analytics-insight-list" data-report="financial-insights"></div>
+            </article>
+          </div>
+          <article class="report-card analytics-team-card">
+            <div class="report-card-heading"><div><p class="eyebrow">TEAM CAPACITY</p><h3>Technician activity ranking</h3><p class="panel-description">Ranked by active assignments, then completed work, within the selected period.</p></div></div>
+            <div class="analytics-ranking-list" data-report="technician-ranking"></div>
+          </article>
+          <div class="report-grid">
+            <article class="report-card">
+              <div class="report-card-heading"><div><p class="eyebrow">JOB OUTCOMES</p><h3>Completion breakdown</h3></div></div>
+              <div class="report-breakdown" data-report="status-breakdown"></div>
+            </article>
+            <article class="report-card">
+              <div class="report-card-heading"><div><p class="eyebrow">SERVICE MIX</p><h3>Jobs by category</h3></div></div>
+              <div class="report-breakdown" data-report="category-breakdown"></div>
+            </article>
+          </div>
+          <article class="report-card report-technicians">
+            <div class="report-card-heading"><div><p class="eyebrow">TEAM PERFORMANCE</p><h3>Technician workload</h3><p class="panel-description">Jobs assigned within the selected period.</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Technician</th><th scope="col">Assigned</th><th scope="col">Completed</th><th scope="col">Completion rate</th><th scope="col">Avg. elapsed time</th></tr></thead><tbody data-report="technician-table"></tbody></table></div>
+          </article>
+          <section class="bi-section">
+            <div class="bi-section-heading">
+              <div>
+                <p class="eyebrow">FINANCE &amp; RESOURCE INTELLIGENCE</p>
+                <h3 id="bi-section-title">Business performance signals</h3>
+                <p class="panel-description">Recorded cash collection, received stock costs and inventory movement for the selected period.</p>
+              </div>
+              <span class="bi-period-label" data-report="bi-period">Selected period</span>
+            </div>
+            <div class="bi-metric-grid" data-report="bi-metrics"></div>
+            <article class="report-card bi-trend-card">
+              <div class="report-card-heading">
+                <div><p class="eyebrow">MONTHLY MOVEMENT</p><h3>Collections vs procurement receipts</h3></div>
+                <div class="bi-legend"><span><i class="legend-collected"></i>Collected</span><span><i class="legend-spend"></i>Procurement</span></div>
+              </div>
+              <div class="bi-trend-list" data-report="bi-trend"></div>
+              <p class="bi-chart-note">Procurement spend reflects received purchase-order quantities, not unpaid supplier invoices or total order commitments.</p>
+            </article>
+            <div class="bi-detail-grid">
+              <article class="report-card">
+                <p class="eyebrow">STOCK CONTROL</p>
+                <h3>Inventory position</h3>
+                <div class="analytics-insight-list" data-report="bi-inventory"></div>
+              </article>
+              <article class="report-card">
+                <p class="eyebrow">SERVICE EFFICIENCY</p>
+                <h3>Completion timing</h3>
+                <div class="analytics-insight-list" data-report="bi-efficiency"></div>
+              </article>
+            </div>
+          </section>
+          <p class="schedule-note">Estimated service value uses illustrative category rates in this demo. It is not an invoice, payment record, or accounting figure. Cancelled jobs are excluded from the estimate. Inventory valuation is a current snapshot, while movement and financial totals follow the selected date range.</p>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel team-panel" id="technicians">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">FIELD TEAM</p>
+                <h2>Technician availability</h2>
+                <p class="panel-description">Your team's current workload</p>
+              </div>
+              <div class="people-heading-actions">
+                <span class="availability-summary" data-dashboard="availability-summary"><i></i> 0 available</span>
+                <button class="button button-primary" id="add-technician-button" type="button">Add technician</button>
+              </div>
+            </div>
+            <div class="directory-toolbar">
+              <label class="people-search" for="technician-search">
+                <span class="visually-hidden">Search technicians</span>
+                <input id="technician-search" type="search" maxlength="80" placeholder="Search technicians or specialties">
+              </label>
+              <label class="filter-field" for="technician-sort"><span>Sort</span><select id="technician-sort"><option value="name">Name</option><option value="specialty">Specialty</option></select></label>
+            </div>
+            <div class="technician-list" data-dashboard="technician-list"></div>
+          </article>
+
+          <article class="panel customers-panel" id="customers">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">CUSTOMER ACTIVITY</p>
+                <h2>Recent customers</h2>
+                <p class="panel-description">Customers with the most recent service activity</p>
+              </div>
+              <button class="button button-primary" id="add-customer-button" type="button">Add customer</button>
+            </div>
+            <div class="directory-toolbar">
+              <label class="people-search" for="customer-search">
+                <span class="visually-hidden">Search customers</span>
+                <input id="customer-search" type="search" maxlength="80" placeholder="Search customers">
+              </label>
+              <label class="filter-field" for="customer-sort"><span>Sort</span><select id="customer-sort"><option value="recent">Recent activity</option><option value="name">Name</option></select></label>
+            </div>
+            <div class="customer-list" data-dashboard="customer-list"></div>
+          </article>
+        </section>
+
+        <section class="crm-workspace" id="customer-crm">
+          <div class="crm-heading">
+            <div>
+              <p class="eyebrow">PHASE 18 · CUSTOMER RELATIONSHIPS</p>
+              <h2>Customer relationship management</h2>
+              <p class="panel-description">A clearer view of customer records, service relationships and account activity.</p>
+            </div>
+            <a class="button button-secondary" href="#customers">Manage customer records</a>
+          </div>
+          <div class="crm-metrics" data-crm="metrics"></div>
+          <div class="crm-directory-layout">
+            <section class="panel crm-directory-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">CUSTOMER DIRECTORY</p><h3>All customers</h3><p class="panel-description">Search and segment your customer base.</p></div>
+              </div>
+              <div class="crm-toolbar">
+                <label class="crm-search" for="crm-customer-search">
+                  <span class="visually-hidden">Search CRM customers</span>
+                  <input id="crm-customer-search" type="search" maxlength="100" placeholder="Search name, email or phone">
+                </label>
+                <label class="filter-field" for="crm-customer-filter"><span>View</span>
+                  <select id="crm-customer-filter">
+                    <option value="all">All customers</option>
+                    <option value="repeat">Repeat customers</option>
+                    <option value="new">One-time customers</option>
+                    <option value="no-service">No service history</option>
+                    <option value="active">Active accounts</option>
+                    <option value="inactive">Inactive accounts</option>
+                    <option value="archived">Archived accounts</option>
+                  </select>
+                </label>
+              </div>
+              <div class="crm-customer-list" data-crm="customer-list"></div>
+            </section>
+            <aside class="panel crm-profile-panel" aria-live="polite">
+              <div class="crm-profile-content" data-crm="profile">
+                <div class="crm-profile-empty">
+                  <span class="crm-profile-empty-icon">◎</span>
+                  <h3>Select a customer</h3>
+                  <p>Choose a customer from the directory to review their contact details, service history and invoice records.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <p class="schedule-note">Phase 18.4 adds customer follow-up scheduling, priorities, due dates and status tracking. Feedback and retention intelligence remain planned for later stages.</p>
+        </section>
+
+        <section class="follow-ups-workspace" id="follow-ups" data-follow-ups="workspace">
+          <div class="follow-ups-heading">
+            <div>
+              <p class="eyebrow">CUSTOMER RELATIONSHIPS · PHASE 18.4</p>
+              <h2>Customer follow-ups</h2>
+              <p class="panel-description">Keep the next customer action visible, from scheduled calls to overdue service check-ins.</p>
+            </div>
+          </div>
+          <div class="follow-up-metrics" data-follow-ups="metrics"></div>
+          <div class="follow-ups-layout">
+            <section class="panel follow-up-create-panel">
+              <div class="panel-heading"><div><p class="eyebrow">PLAN THE NEXT ACTION</p><h3>Schedule a follow-up</h3></div></div>
+              <div data-follow-ups="form"></div>
+            </section>
+            <section class="panel follow-up-list-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">CUSTOMER ACTION QUEUE</p><h3>Follow-up register</h3></div>
+                <label class="filter-field" for="follow-up-filter"><span>Show</span><select id="follow-up-filter" data-follow-ups="filter"><option value="all">All follow-ups</option><option value="overdue">Overdue</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+              </div>
+              <div class="follow-up-list" data-follow-ups="list"></div>
+            </section>
+          </div>
+          <p class="schedule-note">Follow-ups are stored locally in this browser. They do not sync across devices or send automatic notifications. Overdue status is calculated from the due date while the app is open.</p>
+        </section>
+
+        <section class="inventory-workspace" id="inventory">
+          <div class="inventory-heading">
+            <div>
+              <p class="eyebrow">PARTS &amp; STOCK CONTROL</p>
+              <h2>Inventory management</h2>
+              <p class="panel-description">Track parts on hand, record every stock movement and catch low-stock items before the next job.</p>
+            </div>
+            <button class="button button-primary" id="open-inventory-item-dialog" type="button">Add inventory item</button>
+          </div>
+
+          <div class="inventory-summary-grid">
+            <article class="inventory-summary-card"><span>Catalogue items</span><strong id="inventory-summary-items">0</strong><small>Unique stocked parts</small></article>
+            <article class="inventory-summary-card"><span>Units on hand</span><strong id="inventory-summary-units">0</strong><small>Across all catalogue items</small></article>
+            <article class="inventory-summary-card"><span>Stock value</span><strong id="inventory-summary-value">₦0</strong><small>Based on recorded unit cost</small></article>
+            <article class="inventory-summary-card inventory-summary-alert"><span>Low-stock items</span><strong id="inventory-summary-low">0</strong><small>At or below reorder level</small></article>
+          </div>
+
+          <div class="inventory-layout">
+            <section class="panel inventory-catalogue-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">PARTS CATALOGUE</p><h2>Stock items</h2><p class="panel-description">Search by item name, SKU or category.</p></div>
+              </div>
+              <div class="inventory-toolbar">
+                <label class="inventory-search-field" for="inventory-search"><span class="visually-hidden">Search inventory</span><input id="inventory-search" type="search" maxlength="80" placeholder="Search parts or SKU"></label>
+                <label class="filter-field" for="inventory-category-filter"><span>Category</span><select id="inventory-category-filter"><option value="">All categories</option></select></label>
+              </div>
+              <div class="inventory-list-heading"><span>ITEM</span><span>ON HAND</span><span>UNIT COST</span><span>STATUS</span></div>
+              <div class="inventory-item-list" id="inventory-item-list"></div>
+            </section>
+
+            <section class="panel inventory-movement-panel">
+              <div class="panel-heading"><div><p class="eyebrow">STOCK CONTROL</p><h2>Record movement</h2><p class="panel-description">Every change creates an auditable movement entry.</p></div></div>
+              <form class="inventory-movement-form" id="inventory-movement-form" novalidate>
+                <label class="form-field" for="movement-item-select"><span>Inventory item <b>*</b></span><select id="movement-item-select" required><option value="">Choose a part</option></select></label>
+                <label class="form-field" for="movement-type"><span>Movement type <b>*</b></span><select id="movement-type"><option value="receipt">Receive stock</option><option value="issue">Issue stock</option><option value="adjustment">Set stock count</option></select></label>
+                <label class="form-field" for="movement-quantity"><span id="movement-quantity-label">Quantity</span><input id="movement-quantity" type="number" min="1" step="1" required></label>
+                <label class="form-field" for="movement-reason"><span>Reason <b>*</b></span><input id="movement-reason" type="text" maxlength="100" placeholder="e.g. Supplier delivery" required></label>
+                <label class="form-field" for="movement-job"><span>Related job ID <small>(optional)</small></span><input id="movement-job" type="text" maxlength="30" placeholder="e.g. FF-1028"></label>
+                <button class="button button-primary" type="submit">Save stock movement</button>
+              </form>
+              <p class="inventory-status" id="inventory-status" role="status">Stock changes are saved in this browser.</p>
+            </section>
+          </div>
+
+          <section class="panel inventory-history-panel">
+            <div class="panel-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Recent stock movements</h2><p class="panel-description">Latest receipts, issues and count adjustments.</p></div></div>
+            <div class="inventory-movement-list" id="inventory-movement-list"></div>
+          </section>
+          <p class="inventory-disclaimer">Inventory and service reports are stored locally in this browser. Catalogue parts selected on a service report are deducted once when the report is saved. Untracked materials do not change stock. Changes do not synchronize across devices.</p>
+        </section>
+
+        <section class="procurement-workspace" id="procurement">
+          <div class="procurement-heading">
+            <div><p class="eyebrow">SUPPLIERS &amp; PURCHASING</p><h2>Procurement management</h2><p class="panel-description">Manage supplier relationships, place purchase orders and receive stock into your catalogue.</p></div>
+          </div>
+
+          <div class="procurement-summary-grid">
+            <article class="procurement-summary-card"><span>Received spend this month</span><strong id="procurement-summary-spend">₦0</strong><small>Based on purchase-order receipts</small></article>
+            <article class="procurement-summary-card"><span>Open purchase orders</span><strong id="procurement-summary-orders">0</strong><small>Ordered or partially received</small></article>
+            <article class="procurement-summary-card"><span>Units received this month</span><strong id="procurement-summary-units">0</strong><small>Posted to inventory</small></article>
+            <article class="procurement-summary-card procurement-summary-alert"><span>Items to reorder</span><strong id="procurement-summary-reorders">0</strong><small>At or below reorder level</small></article>
+          </div>
+
+          <div class="procurement-top-grid">
+            <section class="panel supplier-panel">
+              <div class="panel-heading"><div><p class="eyebrow">SUPPLIER DIRECTORY</p><h2>Suppliers</h2><p class="panel-description">Keep supplier contact details and see purchasing history.</p></div></div>
+              <form class="supplier-form" id="supplier-form" novalidate>
+                <label class="form-field" for="supplier-name"><span>Supplier name <b>*</b></span><input id="supplier-name" type="text" maxlength="80" placeholder="e.g. Delta Industrial Supplies" required></label>
+                <label class="form-field" for="supplier-contact"><span>Contact person</span><input id="supplier-contact" type="text" maxlength="70" placeholder="Contact name"></label>
+                <label class="form-field" for="supplier-email"><span>Email</span><input id="supplier-email" type="email" maxlength="100" placeholder="orders@example.com"></label>
+                <label class="form-field" for="supplier-phone"><span>Phone</span><input id="supplier-phone" type="tel" maxlength="30" placeholder="+234 ..."></label>
+                <label class="form-field supplier-address-field" for="supplier-address"><span>Address</span><input id="supplier-address" type="text" maxlength="140" placeholder="Business address"></label>
+                <button class="button button-primary" type="submit">Add supplier</button>
+              </form>
+              <p class="procurement-status" id="supplier-status" role="status">Supplier details are stored in this browser.</p>
+              <div class="supplier-list" id="supplier-list"></div>
+            </section>
+
+            <section class="panel reorder-panel">
+              <div class="panel-heading"><div><p class="eyebrow">STOCK PLANNING</p><h2>Reorder recommendations</h2><p class="panel-description">Suggested quantities bring stock to twice its reorder level, or at least one unit above it.</p></div></div>
+              <div class="procurement-recommendation-list" id="procurement-recommendation-list"></div>
+            </section>
+          </div>
+
+          <section class="panel purchase-order-builder">
+            <div class="panel-heading"><div><p class="eyebrow">PURCHASE WORKFLOW</p><h2>Create a purchase order</h2><p class="panel-description">Choose a supplier, add catalogue items and record the agreed unit costs.</p></div></div>
+            <form id="purchase-order-form" class="purchase-order-form" novalidate>
+              <div class="purchase-order-fields">
+                <label class="form-field" for="purchase-order-supplier"><span>Supplier <b>*</b></span><select id="purchase-order-supplier" required><option value="">Choose a supplier</option></select></label>
+                <label class="form-field" for="purchase-order-expected"><span>Expected delivery</span><input id="purchase-order-expected" type="date"></label>
+                <label class="form-field purchase-order-notes-field" for="purchase-order-notes"><span>Order notes</span><input id="purchase-order-notes" type="text" maxlength="160" placeholder="Optional delivery or purchasing notes"></label>
+              </div>
+              <div class="purchase-order-add-line">
+                <label class="form-field" for="purchase-order-item"><span>Catalogue item</span><select id="purchase-order-item"><option value="">Choose a catalogue item</option></select></label>
+                <label class="form-field" for="purchase-order-quantity"><span>Quantity</span><input id="purchase-order-quantity" type="number" min="1" step="1" value="1"></label>
+                <label class="form-field" for="purchase-order-cost"><span>Unit cost (NGN)</span><input id="purchase-order-cost" type="number" min="0" step="1" value="0"></label>
+                <button class="button button-secondary" id="add-purchase-order-line" type="button">Add item</button>
+              </div>
+              <div class="purchase-order-draft-lines" id="purchase-order-draft-lines"></div>
+              <div class="purchase-order-submit-row"><p class="procurement-status" id="purchase-order-status" role="status">Add at least one item to create an order.</p><button class="button button-primary" type="submit" disabled>Create purchase order</button></div>
+            </form>
+          </section>
+
+          <section class="panel purchase-order-list-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ORDER REGISTER</p><h2>Purchase orders</h2><p class="panel-description">Track ordered quantities, deliveries and outstanding balances.</p></div></div>
+            <div class="purchase-order-list" id="purchase-order-list"></div>
+          </section>
+          <p class="procurement-disclaimer">Procurement records are browser-local. Receiving an order updates stock and creates inventory ledger entries. Partial deliveries are supported. Monthly spend is calculated from received quantities, not unreceived order value. Reorder quantities are planning suggestions, not supplier commitments or demand forecasts.</p>
+        </section>
+
+        <footer class="page-footer" id="settings">
+          <span>FieldFlow <span class="footer-separator">·</span> Service operations workspace</span>
+          <span>Frontend demonstration <span class="footer-separator">·</span> Sample data</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="job-dialog inventory-item-dialog" id="inventory-item-dialog">
+    <form class="job-form" id="inventory-item-form" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">PARTS CATALOGUE</p><h2>Add inventory item</h2><p class="panel-description">Create a uniquely identified stock item and record its opening quantity.</p></div><button class="dialog-close" id="close-inventory-item-dialog" type="button" title="Close form">×</button></div>
+      <div class="form-grid">
+        <label class="form-field form-field-wide" for="inventory-item-name"><span>Item name <b>*</b></span><input id="inventory-item-name" type="text" maxlength="80" placeholder="e.g. AC air filter" required></label>
+        <label class="form-field" for="inventory-item-sku"><span>SKU <b>*</b></span><input id="inventory-item-sku" type="text" maxlength="30" placeholder="e.g. HVAC-FLT-001" required></label>
+        <label class="form-field" for="inventory-item-category"><span>Category <b>*</b></span><input id="inventory-item-category" type="text" maxlength="40" placeholder="e.g. HVAC" required></label>
+        <label class="form-field" for="inventory-item-unit"><span>Unit <b>*</b></span><input id="inventory-item-unit" type="text" maxlength="20" placeholder="pcs, metres, litres" required></label>
+        <label class="form-field" for="inventory-item-quantity"><span>Opening stock <b>*</b></span><input id="inventory-item-quantity" type="number" min="0" step="1" value="0" required></label>
+        <label class="form-field" for="inventory-item-reorder"><span>Reorder level <b>*</b></span><input id="inventory-item-reorder" type="number" min="0" step="1" value="5" required></label>
+        <label class="form-field" for="inventory-item-cost"><span>Unit cost (NGN) <b>*</b></span><input id="inventory-item-cost" type="number" min="0" step="1" value="0" required></label>
+      </div>
+      <div class="dialog-actions"><button class="button button-secondary" id="cancel-inventory-item-dialog" type="button">Cancel</button><button class="button button-primary" type="submit">Save item</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="job-dialog procurement-receiving-dialog" id="purchase-order-receiving-dialog">
+    <form class="job-form" id="purchase-order-receiving-form" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">GOODS RECEIPT</p><h2 id="purchase-order-receiving-title">Receive purchase order</h2><p class="panel-description">Enter the quantities delivered now. Leave undelivered items at zero.</p></div><button class="dialog-close" id="close-purchase-order-receiving" type="button" title="Close receiving form">×</button></div>
+      <div class="receiving-fields" id="purchase-order-receiving-fields"></div>
+      <div class="dialog-actions"><button class="button button-secondary" id="cancel-purchase-order-receiving" type="button">Cancel</button><button class="button button-primary" type="submit">Post received stock</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="job-dialog" id="job-dialog">
+    <form class="job-form" id="job-form" novalidate>
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">WORK QUEUE</p>
+          <h2 id="job-dialog-title">Create a job</h2>
+          <p class="panel-description">Add the service details and assign the right technician.</p>
+        </div>
+        <button class="dialog-close" id="close-job-dialog" type="button" title="Close form">×</button>
+      </div>
+
+      <input id="job-id" name="jobId" type="hidden">
+      <div class="form-grid">
+        <label class="form-field form-field-wide" for="job-title-input">
+          <span>Job title <b>*</b></span>
+          <input id="job-title-input" name="title" type="text" maxlength="80" placeholder="e.g. Air conditioner repair" required>
+        </label>
+        <label class="form-field" for="job-category-input">
+          <span>Category <b>*</b></span>
+          <input id="job-category-input" name="category" type="text" maxlength="40" placeholder="e.g. HVAC" required>
+        </label>
+        <label class="form-field" for="job-customer-input">
+          <span>Customer <b>*</b></span>
+          <select id="job-customer-input" name="customerId" required></select>
+        </label>
+        <label class="form-field" for="job-technician-input">
+          <span>Technician</span>
+          <select id="job-technician-input" name="technicianId"></select>
+        </label>
+        <label class="form-field" for="job-schedule-input">
+          <span>Scheduled date and time</span>
+          <input id="job-schedule-input" name="scheduledAt" type="datetime-local">
+        </label>
+        <label class="form-field" for="job-duration-input">
+          <span>Planned duration</span>
+          <select id="job-duration-input" name="durationMinutes">
+            <option value="30">30 minutes</option>
+            <option value="60" selected>1 hour</option>
+            <option value="90">1 hour 30 minutes</option>
+            <option value="120">2 hours</option>
+            <option value="180">3 hours</option>
+            <option value="240">4 hours</option>
+          </select>
+        </label>
+        <label class="form-field" for="job-priority-input">
+          <span>Priority</span>
+          <select id="job-priority-input" name="priority">
+            <option value="low">Low</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </label>
+        <label class="form-field" for="job-status-input">
+          <span>Status</span>
+          <select id="job-status-input" name="status">
+            <option value="new">Pending</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="in-progress">In progress</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </label>
+      </div>
+      <p class="form-feedback" id="job-form-feedback" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-job-form" type="button">Cancel</button>
+        <button class="button button-primary" id="save-job-button" type="submit">Save job</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="job-dialog invoice-dialog" id="invoice-dialog">
+    <form class="job-form" id="invoice-form" novalidate>
+      <div class="dialog-heading">
+        <div><p class="eyebrow">BILLING</p><h2>Create invoice</h2><p class="panel-description">Only completed jobs without an invoice can be billed.</p></div>
+        <button class="dialog-close" id="close-invoice-dialog" type="button" title="Close form">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field form-field-wide" for="invoice-job-input"><span>Completed job <b>*</b></span><select id="invoice-job-input" required></select></label>
+        <label class="form-field" for="invoice-issue-date"><span>Issue date <b>*</b></span><input id="invoice-issue-date" type="date" required></label>
+        <label class="form-field" for="invoice-due-date"><span>Due date <b>*</b></span><input id="invoice-due-date" type="date" required></label>
+        <label class="form-field form-field-wide" for="invoice-description"><span>Service description <b>*</b></span><input id="invoice-description" type="text" maxlength="120" required></label>
+        <label class="form-field" for="invoice-quantity"><span>Quantity</span><input id="invoice-quantity" type="number" min="1" max="100" step="1" value="1" required></label>
+        <label class="form-field" for="invoice-unit-price"><span>Unit price (NGN) <b>*</b></span><input id="invoice-unit-price" type="number" min="1" max="1000000000" step="1" required placeholder="35000"></label>
+      </div>
+      <div class="invoice-total-preview"><span>Invoice total</span><strong id="invoice-total-preview">₦0</strong></div>
+      <p class="form-feedback" id="invoice-form-feedback" role="status" hidden></p>
+      <div class="dialog-actions"><button class="button button-secondary" id="cancel-invoice-form" type="button">Cancel</button><button class="button button-primary" id="save-invoice-button" type="submit">Create invoice</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="job-dialog invoice-dialog" id="payment-dialog">
+    <form class="job-form" id="payment-form" novalidate>
+      <div class="dialog-heading">
+        <div><p class="eyebrow">PAYMENT RECORD</p><h2>Record a payment</h2><p class="panel-description" id="payment-invoice-description">Add a payment against this invoice.</p></div>
+        <button class="dialog-close" id="close-payment-dialog" type="button" title="Close form">×</button>
+      </div>
+      <input id="payment-invoice-id" type="hidden">
+      <div class="form-grid">
+        <label class="form-field" for="payment-amount"><span>Amount (NGN) <b>*</b></span><input id="payment-amount" type="number" min="1" step="1" required></label>
+        <label class="form-field" for="payment-date"><span>Payment date <b>*</b></span><input id="payment-date" type="date" required></label>
+        <label class="form-field" for="payment-method"><span>Payment method</span><select id="payment-method"><option value="Bank transfer">Bank transfer</option><option value="Cash">Cash</option><option value="Card (simulated)">Card (simulated)</option><option value="Other">Other</option></select></label>
+        <label class="form-field" for="payment-reference"><span>Reference (optional)</span><input id="payment-reference" type="text" maxlength="60" placeholder="Receipt or reference number"></label>
+      </div>
+      <p class="form-feedback" id="payment-form-feedback" role="status" hidden></p>
+      <div class="dialog-actions"><button class="button button-secondary" id="cancel-payment-form" type="button">Cancel</button><button class="button button-primary" id="save-payment-button" type="submit">Record payment</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="job-dialog invoice-preview-dialog" id="invoice-preview-dialog">
+    <div class="invoice-preview-content" id="invoice-preview-content"></div>
+    <div class="dialog-actions invoice-preview-actions"><button class="button button-secondary" id="close-invoice-preview" type="button">Close</button><button class="button button-primary" id="print-invoice-button" type="button">Print invoice</button></div>
+  </dialog>
+
+  <dialog class="job-dialog profile-dialog" id="profile-dialog">
+    <div class="profile-dialog-heading">
+      <div>
+        <p class="eyebrow">FIELD DIRECTORY</p>
+        <h2>Profile overview</h2>
+      </div>
+      <button class="dialog-close" id="close-profile-dialog" type="button" title="Close profile">×</button>
+    </div>
+    <div class="profile-content" id="profile-content"></div>
+  </dialog>
+
+  <dialog class="job-dialog" id="person-dialog">
+    <form class="job-form" id="person-form" novalidate>
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow" id="person-dialog-eyebrow">FIELD TEAM</p>
+          <h2 id="person-dialog-title">Add technician</h2>
+          <p class="panel-description" id="person-dialog-description">Add contact details for your team member.</p>
+        </div>
+        <button class="dialog-close" id="close-person-dialog" type="button" title="Close form">×</button>
+      </div>
+      <input id="person-id" type="hidden">
+      <div class="form-grid">
+        <label class="form-field form-field-wide" for="person-name">
+          <span>Full name <b>*</b></span>
+          <input id="person-name" type="text" maxlength="80" autocomplete="name" required placeholder="Enter full name">
+        </label>
+        <label class="form-field" for="person-email">
+          <span>Email address</span>
+          <input id="person-email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com">
+        </label>
+        <label class="form-field" for="person-phone">
+          <span>Phone number</span>
+          <input id="person-phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+234 800 000 0000">
+        </label>
+        <label class="form-field form-field-wide" id="person-specialty-field" for="person-specialty">
+          <span>Specialty <b>*</b></span>
+          <input id="person-specialty" type="text" maxlength="50" placeholder="e.g. Electrical">
+        </label>
+      </div>
+      <p class="form-feedback" id="person-form-feedback" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-person-form" type="button">Cancel</button>
+        <button class="button button-primary" id="save-person-button" type="submit">Save record</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
